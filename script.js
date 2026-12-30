@@ -180,7 +180,7 @@ function convertTemperature(value, from, to) {
 }
 
 // Perform conversion
-function convert() {
+function convert(saveToHistory = true) {
     const value = parseFloat(inputValue.value);
     if (isNaN(value)) {
         resultDiv.textContent = translations[currentLang].result + ': Invalid input';
@@ -205,8 +205,8 @@ function convert() {
     result = result.toFixed(4);
     resultDiv.textContent = `${value} ${fromUnit} = ${result} ${toUnit}`;
     
-    // Add to history
-    addToHistory(value, fromUnit, toUnit, result);
+    // Add to history only when the user presses Convert, not on every key
+    if (saveToHistory) addToHistory(value, fromUnit, toUnit, result);
 }
 
 // Add conversion to history
@@ -297,7 +297,7 @@ function setupEventListeners() {
 
     categorySelect.addEventListener('change', updateUnitOptions);
     
-    convertBtn.addEventListener('click', convert);
+    convertBtn.addEventListener('click', () => convert());
     
     exportBtn.addEventListener('click', exportHistory);
     
@@ -312,7 +312,7 @@ function setupEventListeners() {
     // Auto-convert on input change
     inputValue.addEventListener('input', () => {
         if (inputValue.value) {
-            convert();
+            convert(false);
         }
     });
 }
