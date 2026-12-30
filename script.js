@@ -226,15 +226,19 @@ function addToHistory(value, fromUnit, toUnit, result) {
 // Update history UI
 function updateHistoryUI() {
     const lang = translations[currentLang];
-    historyList.innerHTML = history
+    // Imported files are untrusted, so add their values as text, never as HTML
+    const items = history
         .slice(0, 10) // Show only last 10 entries
-        .map(entry => `
-            <li>
-                <span>${entry.value} ${entry.fromUnit} → ${entry.result} ${entry.toUnit}</span>
-                <small>${new Date(entry.timestamp).toLocaleString()}</small>
-            </li>
-        `)
-        .join('');
+        .map(entry => {
+            const item = document.createElement('li');
+            const text = document.createElement('span');
+            const time = document.createElement('small');
+            text.textContent = `${entry.value} ${entry.fromUnit} → ${entry.result} ${entry.toUnit}`;
+            time.textContent = new Date(entry.timestamp).toLocaleString();
+            item.append(text, ' ', time);
+            return item;
+        });
+    historyList.replaceChildren(...items);
 }
 
 // Export history to JSON
@@ -254,6 +258,9 @@ function importHistory(file) {
     reader.onload = (e) => {
         try {
             const importedHistory = JSON.parse(e.target.result);
+            if (!Array.isArray(importedHistory) || !importedHistory.every(entry => entry && typeof entry === 'object')) {
+                throw new Error('Invalid history');
+            }
             history = importedHistory;
             updateHistoryUI();
         } catch (error) {
