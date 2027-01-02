@@ -12,6 +12,20 @@
 
 ---
 
+<!-- tour:start (made from the release notes and the tour on alimul-avro.github.io, so edit it there) -->
+## Try it live
+
+Length, weight, temperature and time. **[Open Unit Converter](https://alimul-avro.github.io/unit-converter/)**. It is free and runs in your browser.
+
+<a href="https://alimul-avro.github.io/unit-converter/"><img src="https://alimul-avro.github.io/home/img/tool-unit-converter.webp" width="560" alt="Unit Converter" /></a>
+
+### How to use it
+
+1. Pick a category.
+2. Choose the units to convert from and to.
+3. Enter a number and press Convert.
+<!-- tour:end -->
+
 ## Features
 
 - Instant conversions across common measurement units without page reloads.
